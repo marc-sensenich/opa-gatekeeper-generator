@@ -1,0 +1,30 @@
+---
+apiVersion: templates.gatekeeper.sh/v1beta1
+kind: ConstraintTemplate
+metadata:
+  name: {{ .Spec.Name }}
+  {{- with .Spec.Annotations }}
+  annotations:
+    {{- toYAML . | nindent 4 }}
+  {{- end }}
+spec:
+  crd:
+    spec:
+      names:
+        kind: {{ .Spec.Kind }}
+    {{- with .Spec.Schema }}
+      validation:
+        openAPIV3Schema:
+          {{- toYAML . | nindent 10  }}
+    {{- end }}
+  targets:
+    - target: admission.k8s.gatekeeper.sh
+      rego: |
+        {{- .Spec.Rego | nindent 8 }}
+      {{- with .Spec.Libs }}
+      libs:
+        {{ range $_, $lib := . }}
+        - |
+          {{- $lib | nindent 10 }}
+        {{- end }}
+      {{- end }}

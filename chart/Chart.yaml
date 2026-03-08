@@ -1,0 +1,5 @@
+apiVersion: v2
+name: opa-gatekeeper-constraint-template
+description: A Helm chart for OPA Gatekeeper ConstraintTemplates
+type: application
+version: 0.1.0

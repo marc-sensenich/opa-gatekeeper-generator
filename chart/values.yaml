@@ -1,0 +1,25 @@
+# The Rego to be used by the ConstraintTemplate.
+# Can be provided from a file with --set-file rego=/path/to/policy.rego
+# rego: ""
+
+# The kind to be used for the generated Constraint from the ConstraintTemplate
+# kind: ""
+
+# Schema for the `parameters` field
+schema: {}
+
+# Key-value mapping for libraries to be used in the ConstraintTemplate
+# The key is ignored and the value is what is templated.
+# Can be provided from a file with --set-file libraries.example=/path/to/library.rego
+libraries: {}
+
+# This is to override the chart name.
+nameOverride: ""
+fullnameOverride: ""
+
+# This is for setting Kubernetes Annotations to the ConstraintTemplate.
+# For more information checkout: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/
+annotations: {}
+# This is for setting Kubernetes Labels to the ConstraintTemplate.
+# For more information checkout: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/
+labels: {}
